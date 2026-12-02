@@ -2,8 +2,8 @@
 
 ## Run
 - Notebook: `svd_compression_full_experiments_26i-8015.ipynb` with `DATASET = "fashion"`
-- Started: 2026-12-03 03:22:03 PST
-- Finished: 2026-12-03 03:45:00 PST
+- Started: 2026-12-03 03:22:03 PKT (UTC+5)
+- Finished: 2026-12-03 03:45:00 PKT (UTC+5)
 - Runtime of the full notebook: 22 min 57 s (1377 s)
 - Kernel exit status: 0
 
@@ -81,3 +81,6 @@ None shown in the notebook outputs (the notebook filters Python warnings with `w
 
 Figures: `results/full_fashion_summary.png`, `results/full_fashion_reconstructions.png`, `results/full_fashion_eigen_images.png`.
 All printed tables: `results/full_fashion_tables.txt`.
+
+## Re-run in Jupyter (3 Dec 2026, about 03:52-04:15 PKT)
+The full notebook was run a second time in Jupyter on the same laptop. All accuracies, errors, ranks and tables are identical to the run above; only the training times differ (seed 42: 117.5 s, 43: 173.9 s, 44: 144.7 s, 45: 138.0 s, 46: 101.0 s).

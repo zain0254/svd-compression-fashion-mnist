@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+scikit_learn_data/
+openml/
+data/
+*.npz
+*.gz
+*.html
+*.pdf
+.DS_Store
+Thumbs.db
