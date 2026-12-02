@@ -11,9 +11,10 @@ Muhammad Zain Hassan, 26i-8015, MSDS Section 1A.
 |---|---|
 | `svd_compression_full_experiments_26i-8015.ipynb` | Full experiments: Parts A and B, Eckart–Young check, plain vs data-aware SVD, frozen retraining, weight error vs error on real inputs, 5 seeds |
 | `svd_compression_checkpoint_26i-8015.ipynb` | Feasibility checkpoint version (Parts A and B only) |
-| `results_digits.png` | Spectrum, accuracy vs k, weight error vs error on real inputs (UCI digits) |
-| `reconstructions_digits.png` | Validation images rebuilt at several k |
-| `eigen_images_digits.png` | Top 8 singular vectors shown as images |
+| `results/full_{dataset}_summary.png` | Spectrum, accuracy vs k, weight error vs error on real inputs (full-experiments notebook) |
+| `results/full_{dataset}_reconstructions.png` | Validation images rebuilt at several k |
+| `results/full_{dataset}_eigen_images.png` | Top 8 singular vectors shown as images |
+| `results/checkpoint_{dataset}_summary.png` | Spectrum and accuracy vs k (checkpoint notebook) |
 | `requirements.txt` | Python packages |
 
 ## How to run
