@@ -16,15 +16,31 @@ k= 20  ||Xc-Xk||^2 = 732687.410621   sum_(i>k) s_i^2 = 732687.410621   rel. diff
 mean-image (k=0) MSE: 0.0872 | full-pixel accuracy: 0.850
 
 === 6. Part B — train the network to convergence (several seeds) ===
-seed 42: 32 epochs, val acc 0.890, 103.4 s
-seed 43: 47 epochs, val acc 0.892, 147.9 s
-seed 44: 39 epochs, val acc 0.894, 142.2 s
-seed 45: 42 epochs, val acc 0.895, 116.0 s
-seed 46: 29 epochs, val acc 0.893, 94.2 s
+seed 42: 32 epochs, val acc 0.890, 69.0 s
+seed 43: 47 epochs, val acc 0.892, 196.8 s
+seed 44: 39 epochs, val acc 0.894, 130.1 s
+seed 45: 42 epochs, val acc 0.895, 131.9 s
+seed 46: 29 epochs, val acc 0.893, 54.5 s
 W shape (784, 256) | ranks for 90% weight energy (seed 42): 120 of 256
 
-=== 7. Part B — three ways to get a rank-k first layer ===
-done in 558.6 s
+=== 7. Part B — ways to get a rank-k first layer ===
+SVD-LLM whitening: lambda = 1.030e-02 (1e-6 x mean diag of X^T X); Cholesky succeeded, L is 784x784
+done in 351.6 s
+
+=== 7b. SVD-LLM whitening: theory check and comparison with data-aware SVD ===
+lambda = 1.030e-02
+k=  5  ||L^T(W-W')||^2 = 10781538.482203   sum_(i>k) s_i(L^T W)^2 = 10781538.482203   rel. diff = 3.5e-16
+       ||X(W-W')||^2 + lam||W-W'||^2 = 10781538.482203   ||L^T(W-W')||^2 = 10781538.482203   rel. diff = 1.7e-16
+       ||X_va(W'_SL - W'_DA)|| / ||X_va W|| = 3.0e-08   val acc: SVD-LLM 0.574, data-aware 0.574
+k= 10  ||L^T(W-W')||^2 = 4902427.601319   sum_(i>k) s_i(L^T W)^2 = 4902427.601319   rel. diff = 0.0e+00
+       ||X(W-W')||^2 + lam||W-W'||^2 = 4902427.601319   ||L^T(W-W')||^2 = 4902427.601319   rel. diff = 1.9e-16
+       ||X_va(W'_SL - W'_DA)|| / ||X_va W|| = 1.2e-07   val acc: SVD-LLM 0.785, data-aware 0.785
+k= 20  ||L^T(W-W')||^2 = 2004462.607468   sum_(i>k) s_i(L^T W)^2 = 2004462.607468   rel. diff = 8.1e-16
+       ||X(W-W')||^2 + lam||W-W'||^2 = 2004462.607468   ||L^T(W-W')||^2 = 2004462.607468   rel. diff = 1.2e-16
+       ||X_va(W'_SL - W'_DA)|| / ||X_va W|| = 1.9e-07   val acc: SVD-LLM 0.863, data-aware 0.863
+k= 50  ||L^T(W-W')||^2 = 497078.526283   sum_(i>k) s_i(L^T W)^2 = 497078.526283   rel. diff = 9.4e-16
+       ||X(W-W')||^2 + lam||W-W'||^2 = 497078.526283   ||L^T(W-W')||^2 = 497078.526283   rel. diff = 4.7e-16
+       ||X_va(W'_SL - W'_DA)|| / ||X_va W|| = 4.3e-07   val acc: SVD-LLM 0.888, data-aware 0.888
 
 === 8. Why does a damaged weight matrix still work? ===
     k  W energy kept  image energy in kept dirs
@@ -53,12 +69,12 @@ Part A (single deterministic fit)
  full     1.000     0.0000   0.850
 
 Part B over 5 seeds; full-rank network: 0.893 ± 0.002
-    k  stored       plain SVD  data-aware SVD  centred DA SVD  plain + retrain  W rel.err  output rel.err  output err (DA)
-    1    0.01   0.177 ± 0.007   0.099 ± 0.015   0.219 ± 0.035    0.299 ± 0.026       0.97            0.99             0.69
-    2    0.01   0.211 ± 0.037   0.301 ± 0.033   0.320 ± 0.052    0.504 ± 0.020       0.95            0.97             0.55
-    5    0.03   0.412 ± 0.023   0.616 ± 0.028   0.590 ± 0.033    0.757 ± 0.013       0.89            0.92             0.38
-   10    0.05   0.544 ± 0.058   0.768 ± 0.010   0.782 ± 0.010    0.831 ± 0.010       0.81            0.81             0.26
-   20    0.10   0.793 ± 0.026   0.858 ± 0.006   0.859 ± 0.006    0.869 ± 0.006       0.70            0.66             0.17
-   50    0.26   0.861 ± 0.016   0.891 ± 0.002   0.890 ± 0.002    0.888 ± 0.002       0.52            0.41             0.09
-  100    0.52   0.887 ± 0.002   0.893 ± 0.002   0.893 ± 0.002    0.894 ± 0.001       0.35            0.21             0.04
-  200    1.04   0.892 ± 0.002   0.893 ± 0.002   0.893 ± 0.002    0.896 ± 0.002       0.13            0.07             0.01
+    k  stored       plain SVD  data-aware SVD  centred DA SVD  SVD-LLM whiten  plain + retrain  W rel.err  output rel.err  output err (DA)  output err (SL)
+    1    0.01   0.177 ± 0.007   0.099 ± 0.015   0.219 ± 0.035   0.099 ± 0.015    0.299 ± 0.026       0.97            0.99             0.69             0.69
+    2    0.01   0.211 ± 0.037   0.301 ± 0.033   0.320 ± 0.052   0.301 ± 0.033    0.504 ± 0.020       0.95            0.97             0.55             0.55
+    5    0.03   0.412 ± 0.023   0.616 ± 0.028   0.590 ± 0.033   0.616 ± 0.028    0.757 ± 0.013       0.89            0.92             0.38             0.38
+   10    0.05   0.544 ± 0.058   0.768 ± 0.010   0.782 ± 0.010   0.768 ± 0.010    0.831 ± 0.010       0.81            0.81             0.26             0.26
+   20    0.10   0.793 ± 0.026   0.858 ± 0.006   0.859 ± 0.006   0.858 ± 0.006    0.869 ± 0.006       0.70            0.66             0.17             0.17
+   50    0.26   0.861 ± 0.016   0.891 ± 0.002   0.890 ± 0.002   0.891 ± 0.002    0.888 ± 0.002       0.52            0.41             0.09             0.09
+  100    0.52   0.887 ± 0.002   0.893 ± 0.002   0.893 ± 0.002   0.893 ± 0.002    0.894 ± 0.001       0.35            0.21             0.04             0.04
+  200    1.04   0.892 ± 0.002   0.893 ± 0.002   0.893 ± 0.002   0.893 ± 0.002    0.896 ± 0.002       0.13            0.07             0.01             0.01
