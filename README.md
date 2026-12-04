@@ -3,28 +3,56 @@
 Semester project, Mathematical and Statistical Foundations for Data Science & Computational Intelligence (Fall 2026).
 Muhammad Zain Hassan, 26i-8015, MSDS Section 1A.
 
-**Question:** how does the retained rank k change reconstruction error and classification accuracy when SVD is applied
+## Question
+How does the retained rank k change reconstruction error and classification accuracy when SVD is applied
 (A) to the images and (B) to the first-layer weights of a small trained network?
+
+## Method
+- **Part A:** SVD of the centred training images, rank-k reconstruction, and logistic regression on the k SVD features.
+- **Part B:** a 784→256→10 network (`MLPClassifier`, 5 seeds), with its first layer replaced by a rank-k matrix and no retraining, by four methods:
+  - plain SVD of the weights;
+  - data-aware SVD (best rank-k fit to the layer's output on training images);
+  - centred data-aware SVD (the same fit on centred images, with the mean moved into the bias);
+  - SVD-LLM truncation-aware whitening (base paper).
+- **Separate check:** plain SVD followed by frozen retraining of the other layers, with the first layer kept at rank k.
+
+## Results (Fashion-MNIST)
+RESULTS_TABLE_PLACEHOLDER
 
 ## Files
 | File | Contents |
 |---|---|
-| `svd_compression_full_experiments_26i-8015.ipynb` | Full experiments: Parts A and B, Eckart–Young check, plain vs data-aware SVD, SVD-LLM truncation-aware whitening, frozen retraining, weight error vs error on real inputs, 5 seeds |
+| `svd_compression_full_experiments_26i-8015.ipynb` | Full experiments: Parts A and B, Eckart–Young check, plain vs data-aware SVD, SVD-LLM truncation-aware whitening and theory check, frozen retraining, weight error vs error on real inputs, 5 seeds, final test-set evaluation (Section 10) |
 | `svd_compression_checkpoint_26i-8015.ipynb` | Feasibility checkpoint version (Parts A and B only) |
-| `results/full_{dataset}_summary.png` | Spectrum, accuracy vs k, weight error vs error on real inputs (full-experiments notebook) |
+| `results/full_{dataset}_summary.png` | Spectrum, accuracy vs k, weight error vs error on real inputs (validation) |
 | `results/full_{dataset}_reconstructions.png` | Validation images rebuilt at several k |
 | `results/full_{dataset}_eigen_images.png` | Top 8 singular vectors shown as images |
-| `results/checkpoint_{dataset}_summary.png` | Spectrum and accuracy vs k (checkpoint notebook) |
+| `results/full_fashion_tables.txt` | All printed validation tables from the Fashion-MNIST run |
+| `results/checkpoint_digits_summary.png` | Spectrum and accuracy vs k (checkpoint notebook, UCI digits) |
+| `results/final_{dataset}_test_tables.txt` | Section 10 tables: Part A test, Part B test, k* chosen on validation |
+| `results/final_{dataset}_test_table.csv` | Section 10 results, one row per (method, k): validation and test mean and sd |
+| `results/final_{dataset}_val_vs_test.png` | Validation vs test accuracy against k |
+| `results/RUN_LOG_day1_fashion.md` | Day 1 run log: full experiments on Fashion-MNIST (validation) |
+| `results/RUN_LOG_day2_digits_test.md` | Day 2 run log: SVD-LLM whitening, test run on UCI digits |
+| `results/RUN_LOG_day2_fashion.md` | Day 2 run log: SVD-LLM whitening on Fashion-MNIST (validation) |
+| `results/RUN_LOG_day3_digits_test.md` | Day 3 run log: Section 10 test run on UCI digits, project completion check |
 | `requirements.txt` | Python packages |
+| `.gitignore` | Files kept out of the repository (data caches, exports) |
+
+`{dataset}` is `fashion` or `digits`.
 
 ## How to run
 1. `pip install -r requirements.txt`
 2. Open the full-experiments notebook and set `DATASET = "fashion"` (Fashion-MNIST from OpenML, 50k/10k/10k split) or `"digits"` (UCI digits, 60/20/20 split).
-3. Run all cells. CPU only. Digits takes seconds; Fashion-MNIST takes longer (the 5-seed network training is the slow part).
+3. Run all cells. CPU only. Digits takes seconds; Fashion-MNIST takes about 25 minutes (the 5-seed network training is the slow part).
+4. Section 10 evaluates the test set; run it once.
 
 ## Reproducibility
-Seeds 42–46 for the network, 42 for splits and classifiers. The mean and every SVD are fitted on training data only.
-Rank k is the only setting that changes. Only validation results are reported; the test set is used once, for the final paper.
+- Seeds 42–46 for the network, 42 for splits and classifiers.
+- Splits: Fashion-MNIST first 50,000 training images / next 10,000 for validation / the 10,000 official test images; UCI digits 60/20/20, stratified.
+- The mean and every SVD are fitted on training data only.
+- The reported rank k* for each method is chosen from validation accuracy only, with a rule fixed before testing (Section 10).
+- The test set is used in a single pass, in Section 10.
 
 ## References
 - X. Wang, Y. Zheng, Z. Wan, M. Zhang, "SVD-LLM: Truncation-aware Singular Value Decomposition for Large Language Model Compression", ICLR 2025.

@@ -1,0 +1,28 @@
+Part A test set (single deterministic fit; full-pixel test accuracy 0.956)
+    k  recon MSE (test)  A acc (val)  A acc (test)
+    0            0.0739            —             —
+    1            0.0627        0.357         0.336
+    2            0.0530        0.599         0.611
+    5            0.0343        0.850         0.811
+   10            0.0196        0.936         0.917
+   20            0.0082        0.953         0.950
+   50            0.0000        0.958         0.953
+ full            0.0000        0.958         0.956
+
+Part B over 5 seeds; full-rank network test accuracy: 0.933 ± 0.015 (validation: 0.943 ± 0.008)
+    k  stored     plain (val)    plain (test)  data-aware (test)  centred DA (test)  SVD-LLM (test)  plain + retrain (test)
+    1    0.02   0.212 ± 0.007   0.209 ± 0.006      0.097 ± 0.000      0.264 ± 0.009   0.097 ± 0.000           0.252 ± 0.029
+    2    0.04   0.414 ± 0.018   0.421 ± 0.022      0.269 ± 0.006      0.467 ± 0.038   0.269 ± 0.006           0.511 ± 0.028
+    5    0.10   0.726 ± 0.085   0.721 ± 0.088      0.779 ± 0.011      0.823 ± 0.016   0.779 ± 0.011           0.854 ± 0.031
+   10    0.20   0.936 ± 0.016   0.923 ± 0.033      0.914 ± 0.025      0.913 ± 0.025   0.914 ± 0.025           0.929 ± 0.024
+   20    0.39   0.942 ± 0.009   0.933 ± 0.015      0.932 ± 0.018      0.932 ± 0.018   0.932 ± 0.018           0.929 ± 0.020
+   50    0.98   0.944 ± 0.008   0.931 ± 0.016      0.933 ± 0.015      0.933 ± 0.015   0.933 ± 0.015           0.932 ± 0.016
+
+k* chosen on validation (rule above); test accuracy shown only for reporting
+method                k*   val acc at k*  test acc at k*  stored at k*
+Part A                20           0.953           0.950             —
+plain SVD             10   0.936 ± 0.016   0.923 ± 0.033          0.20
+data-aware SVD        10   0.938 ± 0.012   0.914 ± 0.025          0.20
+centred DA SVD        10   0.937 ± 0.011   0.913 ± 0.025          0.20
+SVD-LLM whitening     10   0.938 ± 0.012   0.914 ± 0.025          0.20
+plain + retrain       10   0.934 ± 0.013   0.929 ± 0.024          0.20
