@@ -17,7 +17,34 @@ How does the retained rank k change reconstruction error and classification accu
 - **Separate check:** plain SVD followed by frozen retraining of the other layers, with the first layer kept at rank k.
 
 ## Results (Fashion-MNIST)
-RESULTS_TABLE_PLACEHOLDER
+Validation selects k; the test set (10,000 official test images) is used once. Full numbers: `results/final_fashion_test_tables.txt`.
+
+**Rank k\* chosen on validation** (smallest k with mean validation accuracy ≥ full − 0.01), with test accuracy at that k:
+
+| Method | k\* | Stored / original | Validation acc. | Test acc. |
+|---|---|---|---|---|
+| Part A: logistic regression on k SVD features | 100 | — | 0.851 | 0.842 |
+| Part B: plain SVD | 100 | 0.52 | 0.887 ± 0.002 | 0.883 ± 0.002 |
+| Part B: data-aware SVD | 50 | 0.26 | 0.891 ± 0.002 | 0.883 ± 0.002 |
+| Part B: centred data-aware SVD | 50 | 0.26 | 0.890 ± 0.002 | 0.883 ± 0.002 |
+| Part B: SVD-LLM whitening | 50 | 0.26 | 0.891 ± 0.002 | 0.883 ± 0.002 |
+| Check: plain SVD + frozen retraining | 50 | 0.26 | 0.888 ± 0.002 | 0.883 ± 0.003 |
+
+References: full-pixel logistic regression 0.841 (test); full-rank network 0.889 ± 0.002 (test), 0.893 ± 0.002 (validation). Part B values are mean ± sd over 5 seeds.
+
+**Test accuracy at small k (Part B, mean over 5 seeds):**
+
+| k | Stored / original | Plain SVD | Data-aware SVD | Centred data-aware SVD | SVD-LLM whitening |
+|---|---|---|---|---|---|
+| 5 | 0.03 | 0.411 | 0.607 | 0.578 | 0.607 |
+| 10 | 0.05 | 0.545 | 0.759 | 0.773 | 0.759 |
+| 20 | 0.10 | 0.785 | 0.849 | 0.850 | 0.849 |
+
+**Main observations**
+- The images need 84 of 784 ranks for 90% of their energy; the first-layer weights need 120 of 256.
+- Plain SVD needs k = 100 (52% of the weights) to stay within 0.01 of full validation accuracy; the data-aware methods need k = 50 (26%).
+- SVD-LLM whitening and data-aware SVD give the same accuracy at every k: both find the best rank-k fit to the layer output X W. The theory check (Section 7b) holds to about 1e-15.
+- Above k ≈ 193 a rank-k layer stores more numbers than the full layer (stored / original > 1 at k = 200).
 
 ## Files
 | File | Contents |
@@ -36,6 +63,7 @@ RESULTS_TABLE_PLACEHOLDER
 | `results/RUN_LOG_day2_digits_test.md` | Day 2 run log: SVD-LLM whitening, test run on UCI digits |
 | `results/RUN_LOG_day2_fashion.md` | Day 2 run log: SVD-LLM whitening on Fashion-MNIST (validation) |
 | `results/RUN_LOG_day3_digits_test.md` | Day 3 run log: Section 10 test run on UCI digits, project completion check |
+| `results/RUN_LOG_day3_fashion.md` | Day 3 run log: single test-set pass on Fashion-MNIST, final completion check |
 | `requirements.txt` | Python packages |
 | `.gitignore` | Files kept out of the repository (data caches, exports) |
 
