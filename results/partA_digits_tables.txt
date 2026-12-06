@@ -11,4 +11,4 @@ full-pixel classifier test accuracy (from results/final_digits_test_tables.txt):
 
 Consistency checks
 ✔ train MSE (Eckart-Young) = train MSE (measured) at every k (max rel. diff 7.8e-16 < 1e-10)
-✔ A acc (val) = CSV val_mean for Part A at every k, within 1 validation image (1/359)
+✔ A acc (val) = CSV val_mean for Part A at every k, within 0.001 (1 of 359 validation images)

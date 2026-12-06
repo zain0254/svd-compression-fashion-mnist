@@ -58,3 +58,9 @@ Files written: `results/partA_digits.png`, `results/partA_digits_tables.txt`, `r
 - The only visible difference was at k = 2: 0.514 printed against 0.5135 in the CSV, i.e. one validation image out of 10,000. The digits output of the same code also differed between two runs in the last digits (Eckart–Young rel. diff 7.8e-16 vs 1.0e-15), so the SVD is not bit-identical from run to run; a borderline image can then flip.
 - With the owner's approval the check now compares counts of correctly classified validation images and passes when every k is within 1 image of the CSV. Every k that differs is printed with both values, so any difference stays visible.
 - Re-tested on digits: no errors, all checks ✔.
+
+## Second change after the owner's Fashion-MNIST run (6 Dec 2026)
+- With the one-image tolerance the owner's run still stopped: Part A validation accuracy differed from the CSV at k = 2 (+2 images), 10 (+5), 20 (+2), 100 (+5) and 200 (−1) of 10,000.
+- Diagnosis (training and validation data only, nothing written to the repo): the SVD is identical with both loading orders (max difference 0.0), but the logistic regression result depends on the number of CPU threads, because the solver stops at its convergence tolerance. Same code, same data: k = 2 gives 0.5135 with 1 thread and 0.5137 with 4 threads; k = 10 gives 0.7656, 0.7658 and 0.7655 with 1, 2 and 4 threads. Across all settings tried, the largest difference from the CSV was 6 images (k = 50: 0.8377 vs 0.8371).
+- With the owner's approval the check now accepts a difference of up to 0.001 (10 of 10,000 images on Fashion-MNIST, 1 of 359 on digits). Every k that differs is printed with both values. The README and paper numbers come from the full-experiments notebook and are not affected.
+- Re-tested on digits: no errors, all checks ✔.
