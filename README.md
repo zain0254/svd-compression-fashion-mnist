@@ -59,7 +59,14 @@ References: full-pixel logistic regression 0.841 (test); full-rank network 0.889
 
 ### Digits vs Fashion-MNIST
 
-COMPARISON_PLACEHOLDER
+Same code on both datasets, seed-42 network, validation only (`results/digits_vs_fashion_tables.txt`, `results/digits_vs_fashion_lowrank.png`).
+
+| Dataset | d | Image ranks for 90% | Weight ranks for 90% | Image energy in W's top-10 directions | Full acc. (val) | Plain SVD k = 10 (val) | Data-aware SVD k = 10 (val) |
+|---|---|---|---|---|---|---|---|
+| digits | 64 | 21 | 44 of 64 | 0.728 | 0.950 | 0.947 | 0.947 |
+| Fashion-MNIST | 784 | 84 | 120 of 256 | 0.073 | 0.890 | 0.541 | 0.785 |
+
+On both datasets the first-layer weights are not low-rank. On digits, 0.728 of the image energy falls in W's top-10 directions, so plain rank-10 SVD keeps almost full accuracy. On Fashion-MNIST only 0.073 does, so plain rank-10 SVD loses most of the accuracy, while data-aware SVD, which picks directions from the images, keeps much more.
 
 **Main observations**
 - The images need 84 of 784 ranks for 90% of their energy; the first-layer weights need 120 of 256.
@@ -91,6 +98,7 @@ COMPARISON_PLACEHOLDER
 | `results/RUN_LOG_day3_digits_test.md` | Day 3 run log: Section 10 test run on UCI digits, project completion check |
 | `results/RUN_LOG_day3_fashion.md` | Day 3 run log: single test-set pass on Fashion-MNIST, final completion check |
 | `results/RUN_LOG_day4_digits_test.md` | Day 4 run log: paper-figures notebook, test run on UCI digits |
+| `results/RUN_LOG_day4_fashion.md` | Day 4 run log: paper-figures notebook on digits and Fashion-MNIST (Part A figures, digits vs Fashion-MNIST) |
 | `requirements.txt` | Python packages |
 | `.gitignore` | Files kept out of the repository (data caches, exports) |
 

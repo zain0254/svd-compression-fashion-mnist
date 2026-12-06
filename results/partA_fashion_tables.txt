@@ -1,0 +1,18 @@
+=== Part A: fashion (train 50000 x 784, validation 10000) ===
+ranks for image energy: 80% -> 24, 90% -> 84, 95% -> 187, 99% -> 459  (of d = 784)
+    k  energy kept  train MSE (Eckart-Young)  train MSE (measured)  val MSE  A acc (val)  A acc (test, from CSV)
+    1        0.290                0.06175676            0.06175676   0.0617        0.276                   0.279
+    2        0.468                0.04628836            0.04628836   0.0463        0.513                   0.509
+    5        0.616                0.03337163            0.03337163   0.0335        0.705                   0.700
+   10        0.720                0.02435956            0.02435956   0.0244        0.766                   0.755
+   20        0.785                0.01869101            0.01869101   0.0187        0.807                   0.803
+   50        0.863                0.01194287            0.01194287   0.0120        0.837                   0.827
+  100        0.912                0.00762209            0.00762209   0.0077        0.851                   0.842
+  200        0.954                0.00402637            0.00402637   0.0041        0.857                   0.843
+full-pixel classifier test accuracy (from results/final_fashion_test_tables.txt): 0.841
+
+Consistency checks
+✔ train MSE (Eckart-Young) = train MSE (measured) at every k (max rel. diff 5.2e-15 < 1e-10)
+✔ A acc (val) = CSV val_mean for Part A at every k, within 0.001 (10 of 10000 validation images)
+✔ ranks for 90% energy = 84 (got 84)
+✔ val MSE = recon MSE column of results/full_fashion_tables.txt to 4 decimals at every k

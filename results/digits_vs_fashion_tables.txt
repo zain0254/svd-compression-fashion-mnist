@@ -1,0 +1,29 @@
+=== digits: seed 42 network, 37 epochs, val acc 0.950; W is 64x256; ranks for 90% weight energy: 44 of 64 ===
+    k  W energy kept  image energy in kept dirs  plain SVD (val)  data-aware SVD (val)
+    1          0.082                      0.032            0.217                 0.097
+    2          0.147                      0.055            0.429                 0.295
+    5          0.302                      0.114            0.819                 0.791
+   10          0.463                      0.728            0.947                 0.947
+   20          0.646                      0.780            0.953                 0.947
+   50          0.946                      0.940            0.953                 0.950
+(image energy along all directions of W sums to 1.000)
+
+=== fashion: seed 42 network, 32 epochs, val acc 0.890; W is 784x256; ranks for 90% weight energy: 120 of 256 ===
+    k  W energy kept  image energy in kept dirs  plain SVD (val)  data-aware SVD (val)
+    1          0.055                      0.002            0.179                 0.104
+    2          0.101                      0.005            0.172                 0.267
+    5          0.221                      0.021            0.440                 0.574
+   10          0.352                      0.073            0.541                 0.785
+   20          0.515                      0.148            0.769                 0.863
+   50          0.731                      0.427            0.872                 0.888
+(image energy along all directions of W sums to 0.755)
+Consistency checks (against the full-experiments run)
+✔ seed-42 epochs = 32 (got 32)
+✔ validation accuracy = 0.890 (got 0.890)
+✔ weight ranks for 90% = 120 (got 120)
+✔ image energy in kept directions at k = 10 = 0.073 (got 0.073)
+
+Comparison (validation; seed-42 network)
+dataset     d  image ranks for 90%  weight ranks for 90% (of min(m,n))  image energy in W top-10  full acc (val)  plain k=10 (val)  data-aware k=10 (val)
+digits     64                   21                            44 of 64                     0.728           0.950             0.947                  0.947
+fashion   784                   84                          120 of 256                     0.073           0.890             0.541                  0.785
