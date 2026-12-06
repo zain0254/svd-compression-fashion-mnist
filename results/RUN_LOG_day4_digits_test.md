@@ -52,3 +52,9 @@ Files written: `results/partA_digits.png`, `results/partA_digits_tables.txt`, `r
 - ✔ Step 4: Section 3 trains the seed-42 network with the full-experiments settings, prints the per-dataset table and the comparison table, writes the figure and the tables file; the Fashion-only checks (32 epochs, 0.890, 120, 0.073) run in the owner's run
 - ✔ Step 5: README Results reordered (Part A core table, Part B unchanged, `COMPARISON_PLACEHOLDER`, Main observations unchanged); new notebook and outputs added to the Files table
 - ✔ Run: no errors, all checks ✔
+
+## Change after the owner's first Fashion-MNIST run (6 Dec 2026)
+- The owner's run stopped at the Section 2 check "A acc (val) = CSV val_mean for Part A to 4 decimals" for Fashion-MNIST. All other Part A checks passed (ranks for 90% energy = 84; Eckart–Young train MSE = measured, max rel. diff 4.8e-15; every val MSE equal to `results/full_fashion_tables.txt`).
+- The only visible difference was at k = 2: 0.514 printed against 0.5135 in the CSV, i.e. one validation image out of 10,000. The digits output of the same code also differed between two runs in the last digits (Eckart–Young rel. diff 7.8e-16 vs 1.0e-15), so the SVD is not bit-identical from run to run; a borderline image can then flip.
+- With the owner's approval the check now compares counts of correctly classified validation images and passes when every k is within 1 image of the CSV. Every k that differs is printed with both values, so any difference stays visible.
+- Re-tested on digits: no errors, all checks ✔.
