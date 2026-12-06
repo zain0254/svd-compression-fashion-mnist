@@ -1,0 +1,14 @@
+=== Part A: digits (train 1078 x 64, validation 359) ===
+ranks for image energy: 80% -> 13, 90% -> 21, 95% -> 28, 99% -> 41  (of d = 64)
+    k  energy kept  train MSE (Eckart-Young)  train MSE (measured)  val MSE  A acc (val)  A acc (test, from CSV)
+    1        0.147                0.06255942            0.06255942   0.0619        0.357                   0.336
+    2        0.284                0.05248646            0.05248646   0.0518        0.599                   0.611
+    5        0.548                0.03318179            0.03318179   0.0334        0.850                   0.811
+   10        0.739                0.01913408            0.01913408   0.0195        0.936                   0.917
+   20        0.896                0.00763752            0.00763752   0.0081        0.953                   0.950
+   50        1.000                0.00002595            0.00002595   0.0001        0.958                   0.953
+full-pixel classifier test accuracy (from results/final_digits_test_tables.txt): 0.956
+
+Consistency checks
+✔ train MSE (Eckart-Young) = train MSE (measured) at every k (max rel. diff 7.8e-16 < 1e-10)
+✔ A acc (val) = CSV val_mean for Part A to 4 decimals at every k

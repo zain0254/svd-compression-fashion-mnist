@@ -19,6 +19,23 @@ How does the retained rank k change reconstruction error and classification accu
 ## Results (Fashion-MNIST)
 Validation selects k; the test set (10,000 official test images) is used once. Full numbers: `results/final_fashion_test_tables.txt`.
 
+### Part A: images (core)
+
+| k | Energy kept | Recon. MSE (test) | A acc. (val) | A acc. (test) |
+|---|---|---|---|---|
+| 5 | 0.616 | 0.0333 | 0.705 | 0.700 |
+| 10 | 0.720 | 0.0244 | 0.766 | 0.755 |
+| 20 | 0.785 | 0.0187 | 0.807 | 0.803 |
+| 50 | 0.863 | 0.0120 | 0.837 | 0.827 |
+| 100 | 0.912 | 0.0077 | 0.851 | 0.842 |
+| 200 | 0.954 | 0.0041 | 0.857 | 0.843 |
+
+Full-pixel logistic regression: 0.841 (test). Energy kept from `results/full_fashion_tables.txt`; the other columns from `results/final_fashion_test_tables.txt`.
+
+90% of the image energy lies in 84 of 784 directions.
+
+### Part B: network weights
+
 **Rank k\* chosen on validation** (smallest k with mean validation accuracy ≥ full − 0.01), with test accuracy at that k:
 
 | Method | k\* | Stored / original | Validation acc. | Test acc. |
@@ -40,6 +57,10 @@ References: full-pixel logistic regression 0.841 (test); full-rank network 0.889
 | 10 | 0.05 | 0.545 | 0.759 | 0.773 | 0.759 |
 | 20 | 0.10 | 0.785 | 0.849 | 0.850 | 0.849 |
 
+### Digits vs Fashion-MNIST
+
+COMPARISON_PLACEHOLDER
+
 **Main observations**
 - The images need 84 of 784 ranks for 90% of their energy; the first-layer weights need 120 of 256.
 - Plain SVD needs k = 100 (52% of the weights) to stay within 0.01 of full validation accuracy; the data-aware methods need k = 50 (26%).
@@ -51,6 +72,7 @@ References: full-pixel logistic regression 0.841 (test); full-rank network 0.889
 |---|---|
 | `svd_compression_full_experiments_26i-8015.ipynb` | Full experiments: Parts A and B, Eckart–Young check, plain vs data-aware SVD, SVD-LLM truncation-aware whitening and theory check, frozen retraining, weight error vs error on real inputs, 5 seeds, final test-set evaluation (Section 10) |
 | `svd_compression_checkpoint_26i-8015.ipynb` | Feasibility checkpoint version (Parts A and B only) |
+| `svd_compression_paper_figures_26i-8015.ipynb` | Paper figures: Part A in detail (spectrum, Eckart–Young error curve, reconstruction error, classifier accuracy) and digits vs Fashion-MNIST comparison of the first-layer weights; uses no test data |
 | `results/full_{dataset}_summary.png` | Spectrum, accuracy vs k, weight error vs error on real inputs (validation) |
 | `results/full_{dataset}_reconstructions.png` | Validation images rebuilt at several k |
 | `results/full_{dataset}_eigen_images.png` | Top 8 singular vectors shown as images |
@@ -59,11 +81,16 @@ References: full-pixel logistic regression 0.841 (test); full-rank network 0.889
 | `results/final_{dataset}_test_tables.txt` | Section 10 tables: Part A test, Part B test, k* chosen on validation |
 | `results/final_{dataset}_test_table.csv` | Section 10 results, one row per (method, k): validation and test mean and sd |
 | `results/final_{dataset}_val_vs_test.png` | Validation vs test accuracy against k |
+| `results/partA_{dataset}.png` | Part A figure: image spectrum, reconstruction error (Eckart–Young vs measured), classifier accuracy vs k |
+| `results/partA_{dataset}_tables.txt` | Part A tables and consistency checks (paper-figures notebook) |
+| `results/digits_vs_fashion_tables.txt` | Digits vs Fashion-MNIST: weight rank, image energy in W's top-k directions, rank-k accuracy |
+| `results/digits_vs_fashion_lowrank.png` | Digits vs Fashion-MNIST figure: image energy share and accuracy kept vs k |
 | `results/RUN_LOG_day1_fashion.md` | Day 1 run log: full experiments on Fashion-MNIST (validation) |
 | `results/RUN_LOG_day2_digits_test.md` | Day 2 run log: SVD-LLM whitening, test run on UCI digits |
 | `results/RUN_LOG_day2_fashion.md` | Day 2 run log: SVD-LLM whitening on Fashion-MNIST (validation) |
 | `results/RUN_LOG_day3_digits_test.md` | Day 3 run log: Section 10 test run on UCI digits, project completion check |
 | `results/RUN_LOG_day3_fashion.md` | Day 3 run log: single test-set pass on Fashion-MNIST, final completion check |
+| `results/RUN_LOG_day4_digits_test.md` | Day 4 run log: paper-figures notebook, test run on UCI digits |
 | `requirements.txt` | Python packages |
 | `.gitignore` | Files kept out of the repository (data caches, exports) |
 
