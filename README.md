@@ -104,6 +104,11 @@ On both datasets the first-layer weights are not low-rank. On digits, 0.728 of t
 
 `{dataset}` is `fashion` or `digits`.
 
+## Run in Google Colab
+Each notebook runs top to bottom in Colab (**Runtime → Run all**); its first code cell fetches the repository and scikit-learn 1.9+.
+- Full experiments (all Part B numbers, Part A test numbers, final test-set evaluation): [open in Colab](https://colab.research.google.com/github/zain0254/svd-compression-fashion-mnist/blob/main/svd_compression_full_experiments_26i-8015.ipynb)
+- Paper figures (Part A figure, Eckart–Young error curve, digits vs Fashion-MNIST): [open in Colab](https://colab.research.google.com/github/zain0254/svd-compression-fashion-mnist/blob/main/svd_compression_paper_figures_26i-8015.ipynb)
+
 ## How to run
 1. `pip install -r requirements.txt`
 2. Open the full-experiments notebook and set `DATASET = "fashion"` (Fashion-MNIST from OpenML, 50k/10k/10k split) or `"digits"` (UCI digits, 60/20/20 split).
@@ -116,6 +121,7 @@ On both datasets the first-layer weights are not low-rank. On digits, 0.728 of t
 - The mean and every SVD are fitted on training data only.
 - The reported rank k* for each method is chosen from validation accuracy only, with a rule fixed before testing (Section 10).
 - The test set is used in a single pass, in Section 10.
+- Reproduction check (10 Dec 2026): a fresh clone on a second machine (scikit-learn 1.9.1) reproduced every Part B number exactly; Part A logistic-regression accuracies moved by at most 0.0008 (8 of 10,000 images).
 
 ## References
 - X. Wang, Y. Zheng, Z. Wan, M. Zhang, "SVD-LLM: Truncation-aware Singular Value Decomposition for Large Language Model Compression", ICLR 2025.
